@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { getCharacters } from '../services/starwars';
 
-export const useCharacters = () => {
+export const useCharacters = (page) => {
   return useQuery({
-    queryKey: ['characters'],
-    queryFn: getCharacters,
+    queryKey: ['characters', page],
+    queryFn: () => getCharacters(page),
   });
 };
