@@ -1,7 +1,10 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { postSchema } from '../schemas/postSchema';
-import { createPost } from '../services/posts';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { postSchema } from '../schemas/postSchema.js';
+import { createPost } from '../services/posts.js';
+import { usePosts } from '../context/PostsContext.jsx';
 
 const PostForm = () => {
   const {
@@ -13,15 +16,18 @@ const PostForm = () => {
     resolver: zodResolver(postSchema),
   });
 
+  const navigate = useNavigate();
+  const { addPost } = usePosts();
+
   const onSubmit = async (data) => {
     try {
-      const result = await createPost(data);
-      console.log('Post creado:', result);
-      alert('¡Post creado con éxito!');
+      await createPost(data);
+      addPost(data);
+      toast.success('¡Post creado con éxito!');
       reset();
+      navigate('/news');
     } catch (error) {
-      console.error('Error al crear el post:', error);
-      alert('Hubo un error al crear el post.');
+      toast.error('Hubo un error al crear el post.');
     }
   };
 

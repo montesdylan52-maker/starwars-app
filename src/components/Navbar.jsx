@@ -11,6 +11,7 @@ const Navbar = () => {
         <Link to="/characters" className="btn btn-ghost">Personajes</Link>
         <Link to="/planets" className="btn btn-ghost">Planetas</Link>
         <Link to="/starships" className="btn btn-ghost">Naves</Link>
+        <Link to="/news" className="btn btn-ghost">Noticias</Link>
         <Link to="/new-post" className="btn btn-primary">+ Nuevo Post</Link>
       </div>
     </div>
