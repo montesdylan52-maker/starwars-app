@@ -1,70 +1,95 @@
-# Getting Started with Create React App
+# Star Wars Explorer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación SPA construida con React que consume la API de SWAPI (Star Wars) y JSONPlaceholder para mostrar personajes, planetas, naves, noticias y comentarios relacionados.
 
-## Available Scripts
+Desarrollado por Dylan Montes.
 
-In the project directory, you can run:
+## Stack tecnológico
 
-### `npm start`
+- React
+- React Router para el enrutamiento
+- React Query (TanStack Query) para el manejo de datos remotos y caché
+- Axios para las peticiones HTTP
+- Zod para validación de formularios
+- React Hook Form para el manejo de formularios
+- Tailwind CSS + DaisyUI para estilos
+- React Toastify para notificaciones
+- Framer Motion para animaciones
+- Context API para estado global de noticias
+- LocalStorage para persistencia de comentarios y noticias
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Instalación
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm start
+```
 
-### `npm test`
+La app corre en `http://localhost:3000`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Es necesario un archivo `.env.local` con la variable `REACT_APP_BASE_URL` apuntando a la API de SWAPI (swapi.tech).
 
-### `npm run build`
+## Estructura del proyecto
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+El proyecto está organizado por features en lugar de por tipo de archivo. Cada entidad principal tiene su propia carpeta con sus componentes, páginas, servicios y hooks relacionados.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+## Nivel 1 y 2
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Cumplidos según los requisitos originales: listado con React Query, Tailwind, skeletons de carga, búsqueda, vista de detalle con React Router, paginación y formulario de posts validado con Zod.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Nivel 3
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### CRUD completo
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Se implementó un sistema de comentarios sobre personajes, planetas y naves, distinto al formulario de posts del Nivel 2.
 
-## Learn More
+- Crear, listar, editar y eliminar comentarios.
+- Las acciones de creación, edición y eliminación usan Axios contra la API de JSONPlaceholder.
+- La validación de los campos (nombre y contenido) se hace con Zod a través de React Hook Form.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Como JSONPlaceholder es una API de pruebas que no persiste los cambios reales, los comentarios se guardan también en localStorage para mantener el estado entre recargas de página. La integración con Axios sigue siendo real y se ejecuta en cada acción; localStorage cumple la función de persistencia que la API mock no ofrece.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Manejo de errores
 
-### Code Splitting
+- Notificaciones con React Toastify en formularios y acciones de comentarios (éxito y error).
+- Estados de error visuales mediante un componente `ErrorAlert` reutilizable cuando falla la carga de datos.
+- Estados de carga con skeletons mientras se resuelven las peticiones.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Integración de segunda API
 
-### Analyzing the Bundle Size
+El proyecto combina dos fuentes de datos:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- SWAPI (swapi.tech) para personajes, planetas y naves.
+- JSONPlaceholder para los comentarios.
 
-### Making a Progressive Web App
+La relación entre ambas se hace a través del identificador de cada entidad: al ver el detalle de un personaje, planeta o nave, se usa su ID para pedir los comentarios asociados a JSONPlaceholder (parámetro `postId`). Para evitar que un personaje y un planeta con el mismo número de ID compartan comentarios, cada tipo de entidad antepone un prefijo a la clave usada (por ejemplo `planet-1`, `starship-3`).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Modularización avanzada
 
-### Advanced Configuration
+El código está organizado por features en lugar de por tipo de archivo. Cada feature agrupa sus propios componentes, páginas, servicios, schemas y hooks. Los elementos compartidos por toda la aplicación (Navbar, Footer, SearchBar, SkeletonCard, ErrorAlert, y el carrusel genérico usado en el home) viven en una carpeta común a nivel raíz.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Se usan hooks personalizados (por ejemplo `useCharacters`) para encapsular la lógica de obtención de datos.
 
-### Deployment
+### UI pulida
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- Imágenes reales para personajes, planetas y naves, con un ícono de respaldo cuando no hay imagen disponible para un ID determinado.
+- Componente de carrusel genérico (`CarruselGenerico`) reutilizado tanto para naves como para planetas en la página de inicio.
+- Estilos de hover y foco consistentes en toda la aplicación.
 
-### `npm run build` fails to minify
+### Animaciones
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Implementadas con Framer Motion:
+
+- Aparición escalonada de las tarjetas en los listados.
+- Efecto de escala al pasar el mouse sobre tarjetas y botones.
+- Transición de opacidad entre páginas al navegar.
+- Animación de entrada y salida en los comentarios al crearse o eliminarse.
+
+### Deploy
+Aplicación desplegada en: https://starwarsdm.netlify.app
+
+## Notas adicionales
+
+Los comentarios de ejemplo que trae JSONPlaceholder no corresponden temáticamente a Star Wars, ya que es una API de pruebas genérica sin relación con el universo de la saga. La integración técnica (peticiones reales por Axios, relación por ID) es la parte evaluada; el contenido de los comentarios de origen es solo de prueba.
